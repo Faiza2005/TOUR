@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tour DE' Admin Login</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+    body, html {
+      height: 100%;
+    }
+    .container {
+      display: flex;
+      height: 100vh;
+    }
+    .left {
+      flex: 1;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+    .right {
+      flex: 1;
+      background: pink; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .logo span {
+      color: orange;
+    }
+    .welcome-text {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .login-box {
+      background: transparent;
+      padding: 20px;
+      border-radius: 8px;
+      width: 80%;
+      max-width: 300px;
+    }
+    .login-box h2 {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .login-box button {
+      width: 100%;
+      padding: 10px;
+      background: orange;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    .login-box small {
+      display: block;
+      margin-top: 10px;
+      text-align: center;
+    }
+    .login-box a {
+      color: orangered;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left">
+      <div class="logo">TOUR <span>DE'</span></div>
+      <div class="welcome-text">
+        <h2>Welcome back!</h2>
+      </div>
+      <img src="adminpage.png" alt="Illustration" style="max-width: 50%; height: auto;">
+    </div>
+    <div class="right">
+      <form class="login-box" action="login.php" method="POST">
+        <h2>Sign in your account</h2>
+        <input type="email" name="email" placeholder="@example.com" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <div style="margin-bottom:10px;">
+          <input type="checkbox" id="remember">
+          <label for="remember">Remember my preference</label>
+        </div>
+        <button type="submit">Sign In</button>
+        <small>Don't have an account? <a href="admin-panel.html">Sign up</a></small>
+      </form>
+
+     <button onclick="location.href='admin-panel.html'"></button>
+
+    </div>
+  </div>
+</body>
+</html>
