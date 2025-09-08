@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Hotel Dashboard</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <style>
+    :root {
+      --orange: #ffa500;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff;
+    }
+    .navbar {
+      background: #fff;
+      border-bottom: 1px solid #eaeaea;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .navbar .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #000;
+    }
+    .navbar .logo span {
+      color: var(--orange);
+    }
+    .search-bar-container {
+      flex-grow: 1;
+      text-align: center;
+    }
+    .search-bar-container input {
+      width: 50%;
+      padding: 8px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      font-size: 1.2rem;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+      font-size: 1.2rem;
+      position: relative;
+    }
+    .nav-links li {
+      position: relative;
+    }
+    .nav-links li a {
+      text-decoration: none;
+      color: #333;
+    }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background-color: #fff;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+      min-width: 160px;
+      z-index: 1;
+    }
+    .dropdown-menu a {
+      padding: 10px;
+      display: block;
+      color: #333;
+    }
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+    .dashboard-cards .card {
+      border-left: 4px solid var(--orange);
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    .dashboard-cards .icon-box {
+      background: rgba(255,165,0,0.15);
+      padding: 10px;
+      border-radius: 10px;
+    }
+    .card h4 {
+      font-size: 1.5rem;
+    }
+    .card small {
+      font-size: 1.1rem;
+    }
+    .card-header.bg-primary, .card-header.bg-dark {
+      background: var(--orange) !important;
+      font-size: 1.4rem;
+      text-align: center;
+    }
+    .form-control, .btn, table th, table td {
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+<header class="navbar d-flex justify-content-between align-items-center px-4 py-3">
+  <div class="logo">TOUR <span>DE'</span></div>
+  <div class="search-bar-container">
+    <input type="text" placeholder="Search here...">
+  </div>
+  <ul class="nav-links">
+    <li class="dropdown">
+      <a href="#">Dashboard</a>
+      <ul class="dropdown-menu">
+        <li><a href="#">Guests List</a></li>
+        <li><a href="#">Guests Details</a></li>
+        <li><a href="#">Room List</a></li>
+        <li><a href="#">Reviews</a></li>
+      </ul>
+    </li>
+    <li class="dropdown">
+      <a href="#">Apps</a>
+      <ul class="dropdown-menu">
+        <li><a href="#">Profile</a></li>
+        <li><a href="#">Details</a></li>
+        <li><a href="#">Email</a></li>
+        <li><a href="#">Shops</a></li>
+      </ul>
+    </li>
+    <li class="dropdown">
+      <a href="#">Pages</a>
+      <ul class="dropdown-menu">
+        <li><a href="#">Login</a></li>
+        <li><a href="#">Register</a></li>
+        <li><a href="#">Logout</a></li>
+      </ul>
+    </li>
+  </ul>
+</header>
+
+<div class="container py-5">
+  <div class="row text-center mb-4 dashboard-cards">
+    <div class="col-md-3">
+      <div class="card p-3">
+        <div class="d-flex align-items-center">
+          <div class="icon-box me-3">
+            <i class="fas fa-user-plus fa-sm text-warning"></i>
+          </div>
+          <div>
+            <h4>1,532</h4>
+            <small>New Booking</small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3">
+        <div class="d-flex align-items-center">
+          <div class="icon-box me-3">
+            <i class="fas fa-sign-in-alt fa-sm text-success"></i>
+          </div>
+          <div>
+            <h4>753</h4>
+            <small>Check In</small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3">
+        <div class="d-flex align-items-center">
+          <div class="icon-box me-3">
+            <i class="fas fa-sign-out-alt fa-sm text-success"></i>
+          </div>
+          <div>
+            <h4>516</h4>
+            <small>Check Out</small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3">
+        <div class="d-flex align-items-center">
+          <div class="icon-box me-3">
+            <i class="fas fa-hotel fa-sm text-warning"></i>
+          </div>
+          <div>
+            <h4>287</h4>
+            <small>Rooms Available</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-header bg-primary text-white">Add New Hotel</div>
+    <div class="card-body">
+      <form action="admin_hotel.php" method="POST" enctype="multipart/form-data">
+        <div class="row g-3">
+          <div class="col-md-3">
+            <input type="text" class="form-control" name="name" placeholder="Hotel Name" required>
+          </div>
+          <div class="col-md-3">
+            <input type="text" class="form-control" name="location" placeholder="Location" required>
+          </div>
+          <div class="col-md-2">
+            <input type="number" class="form-control" name="price" placeholder="Price" step="0.01" required>
+          </div>
+          <div class="col-md-2">
+            <input type="text" class="form-control" name="description" placeholder="Description">
+          </div>
+          <div class="col-md-2">
+            <input type="file" class="form-control" name="image" required>
+          </div>
+          <div class="col-md-12 text-end">
+            <button type="submit" name="add" class="btn btn-success">Add Hotel</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header bg-dark text-white">Hotel List</div>
+    <div class="card-body">
+      <table class="table table-bordered" id="hotelTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Price</th>
+            <th>Description</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+          <tbody>
+  
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  $(document).ready(function() {
+    $('#hotelTable').DataTable();
+  });
+</script>
+</body>
+</html>
